@@ -29,6 +29,7 @@ A Claude Code plugin marketplace for running a job search well: evaluate roles h
 | `document-design` | The HTML/CSS design system CVs are rendered with. |
 | `communication-style` | Writing style for drafted prose. |
 | `knowledge-compounding` | Ingest sources, synthesize durable insights, improve retrieval, and verify wiki quality. |
+| `wechat-article-extraction` | Extract readable WeChat article text with source metadata; includes a portable Python helper and ChatGPT handoff. |
 | `knowledge-feedback` | Incrementally review new memories and nightly Dream output for a few evidence-backed knowledge candidates; require confirmation before write-back. |
 | `human-feedback-loop` | Learn from human corrections and observable manual edits across AI clients; retain authorised lessons and verify later application. |
 | `stock-analysis` | A checked four-stage workflow with citations, checkpoints, native-assistant execution and an optional Codex CLI adapter. |
@@ -235,3 +236,21 @@ Run the deterministic workflow tests with:
 ```sh
 python3 -m unittest discover -s tests -p test_stock_analysis.py -v
 ```
+
+## WeChat article extraction
+
+See [the skill](skills/wechat-article-extraction/SKILL.md) for the extraction procedure
+and [ChatGPT instructions](skills/wechat-article-extraction/references/chatgpt.md) for
+using the same code in a chat with Python/file tools. ChatGPT does not gain a native
+skill installation merely because this repository is on GitHub. Network access is
+runtime-dependent; saved HTML can be parsed offline when direct fetching is unavailable.
+
+```sh
+python3 skills/wechat-article-extraction/scripts/extract_wechat.py \
+  --url 'https://mp.weixin.qq.com/s/ARTICLE_ID' \
+  --output /tmp/wechat-article.txt --json-output /tmp/wechat-article.json
+python3 scripts/package-wechat-skill.py --output /tmp/wechat-article-extraction.zip
+python3 -m unittest discover -s tests -p test_wechat_article_extraction.py -v
+```
+
+Keep downloaded articles and outputs outside this public repository.

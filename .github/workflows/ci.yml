@@ -41,6 +41,8 @@ jobs:
         run: python3 evals/run.py --suite all
       - name: Test stock-analysis workflow gates and adapters
         run: python3 -m unittest discover -s tests -p test_stock_analysis.py -v
+      - name: Test WeChat article extraction
+        run: python3 -m unittest discover -s tests -p test_wechat_article_extraction.py -v
   conformance:
     name: Workflow conforms to spec
     runs-on: ubuntu-latest

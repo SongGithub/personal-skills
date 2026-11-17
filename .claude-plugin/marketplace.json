@@ -12,13 +12,13 @@
     {
       "name": "job-search",
       "source": "./job-search",
-      "description": "Job search workflow — evaluates job fit, screens salary and title preferences, tailors CVs and cover letters, and preps interviews.",
+      "description": "Job search workflow \u2014 evaluates job fit, screens salary and title preferences, tailors CVs and cover letters, and preps interviews.",
       "version": "1.0.1"
     },
     {
       "name": "communication-style",
       "source": "./communication-style",
-      "description": "A direct, plain-spoken, Australian-English writing style for anything Claude drafts — chat, email, Slack, tickets, docs.",
+      "description": "A direct, plain-spoken, Australian-English writing style for anything Claude drafts \u2014 chat, email, Slack, tickets, docs.",
       "version": "1.0.0"
     },
     {
@@ -30,8 +30,8 @@
     {
       "name": "knowledge-wiki",
       "source": "./knowledge-wiki",
-      "description": "Build and maintain a personal knowledge base with deep synthesis, practical retrieval, evidence checks, and memory feedback.",
-      "version": "1.2.0"
+      "description": "Build a personal knowledge base, extract WeChat article text, and verify sources and retrieval.",
+      "version": "1.3.0"
     },
     {
       "name": "finance",
